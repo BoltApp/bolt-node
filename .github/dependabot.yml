@@ -1,0 +1,57 @@
+version: 2
+
+# Dependency scanning + automated upgrades. Replaces Snyk. Weekly (Mon 10:00
+# IST), grouped, capped at 5 open PRs per ecosystem so updates cannot flood the
+# queue. Security updates (Dependabot alerts) are enabled in repo settings.
+
+updates:
+  # ---------------------------------------------------------------------------
+  # npm — single package at the repo root (package-lock.json). All runtime code
+  # is bundled by webpack; every dependency today is a devDependency.
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    groups:
+      npm-production:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      npm-development:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ---------------------------------------------------------------------------
+  # GitHub Actions — scans .github/workflows for action version bumps.
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "chore(actions)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
